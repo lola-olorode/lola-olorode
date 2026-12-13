@@ -841,6 +841,22 @@
                 These aren't projects from my day job: my actual work is proprietary and can't be shared publicly. Instead, these are capstone-style builds demonstrating the same skills, patterns, and standards I apply professionally: Page Object Model architecture, structured logging, CI pipelines, and traceable test coverage, documented gaps included, not hidden.
             </p>
             <div class="project-card">
+                <h3 class="project-title">ParaBank Test Automation Framework (Playwright)</h3>
+                <p class="project-desc">
+                    A UI and API test automation framework for ParaBank, a demo online bank, built with Playwright and TypeScript. It tests the bank through all three of its interfaces: browser journeys, the REST API and the SOAP web service, with typed clients for each. Hybrid tests change data through one channel and confirm it in another, for example a transfer made over SOAP must appear in the browser. Bugs I found are kept as a live defect register: tests that assert the correct behaviour and flag the day ParaBank fixes them. Also includes a fresh customer per test, rate-limit handling for the shared public demo, timestamped HTML and plain-text reports, and a GitHub Actions pipeline that runs 79 tests against a private ParaBank container.
+                </p>
+                <div class="project-tags">
+                    <span>Playwright</span>
+                    <span>TypeScript</span>
+                    <span>REST API</span>
+                    <span>SOAP</span>
+                    <span>CI/CD</span>
+                </div>
+                <a href="https://github.com/lola-olorode/parabank-playwright" class="project-link" target="_blank" rel="noopener">
+                    View Repository <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </div>
+            <div class="project-card">
                 <h3 class="project-title">SauceDemo Test Automation Framework (Ruby)</h3>
                 <p class="project-desc">
                     A test automation framework for SauceDemo, built in Ruby with RSpec and Selenium using the Page Object Model, the same stack I first built my work framework in. A flows layer sits above the page objects to orchestrate full journeys like logging in or buying something. Also includes layered environments, structured logging, screenshot-on-failure, RuboCop, and a GitHub Actions pipeline that lints before it tests, all verified passing live end to end.
