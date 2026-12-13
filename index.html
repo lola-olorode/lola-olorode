@@ -11,7 +11,7 @@
     <meta property="og:url" content="https://lola-olorode.github.io/lola-olorode/">
     <meta property="og:title" content="Funmilola Adesewa Olorode | Software Test Engineer">
     <meta property="og:description" content="Software Test Engineer specialising in Playwright, TypeScript, Selenium, RSpec and API testing. ISTQB certified, MSc in Business Analytics & Big Data.">
-    <meta property="og:image" content="https://lola-olorode.github.io/lola-olorode/funmilola-olorode.jpeg">
+    <meta property="og:image" content="https://lola-olorode.github.io/lola-olorode/lola-profile.jpg">
     <meta name="twitter:card" content="summary">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
     <style>
@@ -50,7 +50,7 @@
             position: fixed;
             top: 0; left: 0;
             width: 100%; height: 100%;
-            background: linear-gradient(135deg, var(--purple) 0%, var(--purple-dark) 100%);
+            background: #faf8ff;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -59,58 +59,46 @@
             transition: transform 0.9s cubic-bezier(0.65, 0, 0.35, 1);
         }
 
-        #splash-bg-img {
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            object-fit: cover;
-            object-position: center 20%;
-            filter: blur(1.5px) saturate(1.05);
-            opacity: 0.4;
-            z-index: 0;
-        }
-
-        #splash-bg-overlay {
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            background: linear-gradient(135deg, rgba(139, 124, 196, 0.8) 0%, rgba(111, 95, 168, 0.92) 100%);
-            z-index: 1;
-        }
-
-        #splash-inner {
-            position: relative;
-            z-index: 2;
-        }
-
         #splash.hide-splash {
             transform: translateY(-100%);
         }
 
         #splash-inner {
+            position: relative;
             display: flex;
             align-items: center;
             justify-content: center;
+            gap: 48px;
             padding: 0 24px;
             width: 100%;
-        }
-
-        #splash-text-wrap {
-            background: var(--card);
-            border-radius: 32px;
-            padding: 70px 80px;
-            box-shadow: 0 20px 50px rgba(45, 43, 58, 0.2);
-            text-align: center;
-            max-width: 560px;
-            width: 100%;
+            max-width: 1040px;
             opacity: 0;
             transform: translateY(12px);
             transition: opacity 0.8s ease, transform 0.8s ease;
         }
 
-        #splash-text-wrap.visible {
+        #splash-inner.visible {
             opacity: 1;
             transform: translateY(0);
+        }
+
+        #splash-photo {
+            height: min(78vh, 620px);
+            aspect-ratio: 2 / 3;
+            object-fit: cover;
+            border-radius: 28px;
+            box-shadow: 0 20px 50px rgba(45, 43, 58, 0.18);
+            flex-shrink: 0;
+        }
+
+        #splash-text-wrap {
+            background: var(--card);
+            border-radius: 32px;
+            padding: 56px 64px;
+            box-shadow: 0 20px 50px rgba(45, 43, 58, 0.2);
+            text-align: center;
+            max-width: 460px;
+            width: 100%;
         }
 
         #splash-heart {
@@ -118,16 +106,23 @@
             margin-bottom: 16px;
         }
 
-        #splash-msg {
-            min-height: 4.5em;
-            opacity: 0;
-            transform: translateY(6px);
-            transition: opacity 0.5s ease, transform 0.5s ease;
+        #splash-enter {
+            margin-top: 28px;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #fff;
+            background: var(--purple);
+            border: none;
+            border-radius: 24px;
+            padding: 12px 30px;
+            cursor: pointer;
+            transition: background 0.3s;
         }
 
-        #splash-msg.msg-visible {
-            opacity: 1;
-            transform: translateY(0);
+        #splash-enter:hover,
+        #splash-enter:focus-visible {
+            background: var(--purple-dark);
         }
 
         #splash-text {
@@ -138,7 +133,8 @@
         }
 
         #splash-subtext {
-            font-size: 1.1rem;
+            font-size: 1.05rem;
+            line-height: 1.6;
             color: var(--text-secondary);
             margin: 0;
         }
@@ -150,16 +146,17 @@
             font-size: 0.7rem;
             letter-spacing: 1px;
             text-transform: uppercase;
-            color: rgba(255, 255, 255, 0.85);
+            color: var(--text);
+            background: rgba(255, 255, 255, 0.7);
             text-decoration: none;
-            border: 1px solid rgba(255, 255, 255, 0.35);
+            border: 1px solid rgba(45, 43, 58, 0.2);
             border-radius: 20px;
             padding: 8px 16px;
             transition: 0.3s;
         }
 
         #splash-skip:hover {
-            background: rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.95);
         }
 
         body.splash-active {
@@ -168,8 +165,19 @@
         }
 
         @media (max-width: 640px) {
+            #splash-inner {
+                flex-direction: column;
+                gap: 20px;
+            }
+            #splash-photo {
+                height: auto;
+                width: 160px;
+                aspect-ratio: 1;
+                border-radius: 50%;
+                object-position: center 25%;
+            }
             #splash-text-wrap {
-                padding: 44px 30px;
+                padding: 36px 26px;
             }
             #splash-text {
                 font-size: 2rem;
@@ -209,7 +217,9 @@
             font-size: 0.95rem;
             font-weight: 600;
             color: #ffffff;
-            margin-bottom: 2px;
+            text-align: center;
+            white-space: nowrap;
+            margin-bottom: 4px;
         }
 
         .sidebar-role {
@@ -679,23 +689,21 @@
 <body class="splash-active">
 
     <div id="splash">
-        <img id="splash-bg-img" src="funmilola-olorode.jpeg" alt="">
-        <div id="splash-bg-overlay"></div>
         <a href="#main" id="splash-skip" onclick="skipSplash()">Skip to content</a>
         <div id="splash-inner">
+            <img id="splash-photo" src="lola-welcome.jpg" alt="Lola Olorode smiling in a white blazer">
             <div id="splash-text-wrap">
                 <div id="splash-heart">💜</div>
-                <div id="splash-msg">
-                    <p id="splash-text"></p>
-                    <p id="splash-subtext"></p>
-                </div>
+                <p id="splash-text">Hi, I'm Lola 👋</p>
+                <p id="splash-subtext">Welcome! Here's a quick look at who I am and what I do. Nice to meet you.</p>
+                <button type="button" id="splash-enter" onclick="skipSplash()">Enter →</button>
             </div>
         </div>
     </div>
 
     <div class="sidebar">
-        <img src="funmilola-olorode.jpeg" alt="Funmilola Olorode" class="sidebar-photo">
-        <div class="sidebar-greeting">Hi, I'm Lola 👋</div>
+        <img src="lola-profile.jpg" alt="Funmilola Olorode" class="sidebar-photo">
+        <div class="sidebar-greeting">I protect the experience.</div>
         <div class="sidebar-role">SOFTWARE TEST ENGINEER</div>
 
         <nav class="sidebar-nav">
@@ -843,7 +851,7 @@
             <div class="project-card">
                 <h3 class="project-title">ParaBank Test Automation Framework (Playwright)</h3>
                 <p class="project-desc">
-                    A UI and API test automation framework for ParaBank, a demo online bank, built with Playwright and TypeScript. It tests the bank through all three of its interfaces: browser journeys, the REST API and the SOAP web service, with typed clients for each. Hybrid tests change data through one channel and confirm it in another, for example a transfer made over SOAP must appear in the browser. Bugs I found are kept as a live defect register: tests that assert the correct behaviour and flag the day ParaBank fixes them. Also includes a fresh customer per test, rate-limit handling for the shared public demo, timestamped HTML and plain-text reports, and a GitHub Actions pipeline that runs 79 tests against a private ParaBank container.
+                    A UI and API test automation framework for ParaBank, a demo online bank, built with Playwright and TypeScript. It tests the bank through all three of its interfaces: browser journeys, the REST API and the SOAP web service, with typed clients for each. Hybrid tests change data through one channel and confirm it in another, for example a transfer made over SOAP must appear in the browser. Bugs I found are kept as a live defect register: tests that assert the correct behaviour and flag the day ParaBank fixes them. Also includes a fresh customer per test, rate-limit handling for the shared public demo, timestamped HTML and plain-text reports, and a GitHub Actions pipeline that runs 81 tests against a private ParaBank container.
                 </p>
                 <div class="project-tags">
                     <span>Playwright</span>
@@ -1035,21 +1043,13 @@ openTabFromHash();
 /* ===== Splash Screen ===== */
 (function() {
     var splash = document.getElementById("splash");
-    var textWrap = document.getElementById("splash-text-wrap");
-    var msg = document.getElementById("splash-msg");
-    var titleEl = document.getElementById("splash-text");
-    var subEl = document.getElementById("splash-subtext");
+    var inner = document.getElementById("splash-inner");
     var finished = false;
-
-    var messages = [
-        { title: "Hi there! 👋", sub: "" },
-        { title: "I'm Lola.", sub: "I don't just test. I protect the experience." }
-    ];
-    var i = 0;
 
     function finishSplash() {
         if (finished) return;
         finished = true;
+        document.removeEventListener("keydown", onKey);
         splash.classList.add("hide-splash");
         document.body.classList.remove("splash-active");
         setTimeout(function() {
@@ -1057,35 +1057,19 @@ openTabFromHash();
         }, 900);
     }
 
-    window.skipSplash = finishSplash;
-
-    function showMessage() {
-        if (finished) return;
-        titleEl.textContent = messages[i].title;
-        subEl.textContent = messages[i].sub;
-        msg.classList.add("msg-visible");
-
-        var holdTime = (i === messages.length - 1) ? 1800 : 1000;
-
-        setTimeout(function() {
-            if (finished) return;
-            msg.classList.remove("msg-visible");
-            setTimeout(function() {
-                if (finished) return;
-                if (i < messages.length - 1) {
-                    i++;
-                    showMessage();
-                } else {
-                    finishSplash();
-                }
-            }, 450);
-        }, holdTime);
+    function onKey(e) {
+        if (e.key === "Enter" || e.key === "Escape") finishSplash();
     }
 
+    window.skipSplash = finishSplash;
+    document.addEventListener("keydown", onKey);
+
     setTimeout(function() {
-        textWrap.classList.add("visible");
-        setTimeout(showMessage, 300);
-    }, 250);
+        inner.classList.add("visible");
+    }, 150);
+
+    // Auto-continue to the home page after a short pause
+    setTimeout(finishSplash, 3500);
 })();
 </script>
 
