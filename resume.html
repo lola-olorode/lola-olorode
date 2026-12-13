@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CV | Funmilola Olorode</title>
-    <meta name="description" content="Funmilola Olorode — Software Test Engineer CV. Playwright, TypeScript, Selenium, RSpec, API testing. ISTQB certified, MSc in Business Analytics &amp; Big Data.">
+    <meta name="description" content="Funmilola Olorode, QA Engineer CV. Manual, functional, API and automation testing, from requirements review to release sign off.">
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
     <style>
@@ -95,8 +95,10 @@
         .section-title::after { content: ""; flex: 1; height: 1px; background: rgba(45, 43, 58, 0.12); margin-left: 15px; }
 
         .exp-item { margin-bottom: 30px; }
-        .exp-header { display: flex; justify-content: space-between; font-weight: 600; color: var(--text); }
-        .exp-sub { display: flex; justify-content: space-between; font-size: 0.85rem; color: var(--purple-dark); font-weight: 600; margin-bottom: 10px; }
+        .exp-header { display: flex; flex-wrap: wrap; justify-content: space-between; column-gap: 12px; font-weight: 600; color: var(--text); }
+        .exp-sub { display: flex; justify-content: space-between; gap: 12px; font-size: 0.85rem; color: var(--purple-dark); font-weight: 600; margin-bottom: 10px; }
+        .main-content a { color: var(--purple-dark); font-weight: 500; text-decoration: none; }
+        .main-content a:hover { text-decoration: underline; }
         ul { padding-left: 18px; color: var(--text-secondary); font-size: 0.9rem; }
         li { margin-bottom: 8px; }
         li::marker { color: var(--coral); }
@@ -132,6 +134,17 @@
             .main-content { width: 70% !important; color: black !important; }
             .contact-item i, .contact-link i, .exp-sub, .sidebar-tagline { color: #6f5fa8 !important; }
             h1, h2, .sidebar-h2, .section-title, ul, li, .skill-label, .skill-detail, .contact-item, .contact-link, .sidebar h1 { color: black !important; }
+            /* Each repo URL on its own unbroken line, so it copies out of the PDF intact */
+            .main-content a { color: #6f5fa8 !important; display: block; white-space: nowrap; font-size: 0.82em; }
+            /* Slightly tighter spacing on paper so the CV fits on three pages */
+            .sidebar { padding: 34px 26px !important; }
+            .main-content { padding: 34px 32px !important; }
+            .summary-box { padding: 18px 20px; margin-bottom: 28px; }
+            .exp-item { margin-bottom: 20px; }
+            li { margin-bottom: 5px; }
+            /* Keep entries whole and headings with what follows them */
+            li, .skill-container, .summary-box { break-inside: avoid; }
+            .section-title, .sidebar-h2, .exp-header, .exp-sub { break-after: avoid; }
         }
     </style>
 </head>
@@ -147,7 +160,7 @@
     <div class="cv-container">
         <aside class="sidebar">
             <h1>Funmilola Adesewa Olorode</h1>
-            <span class="sidebar-tagline">Software Test Engineer | ISTQB Certified</span>
+            <span class="sidebar-tagline">QA Engineer | SaaS Products | ISTQB Certified</span>
 
             <div class="sidebar-section">
                 <h2 class="sidebar-h2">Contact</h2>
@@ -254,7 +267,7 @@
         <main class="main-content">
             <h2 class="section-title">Profile</h2>
             <div class="summary-box">
-                Test Engineer with nine years of experience across banking, customer service, business analysis and fintech testing. I started in financial services, where accuracy and compliance shaped every transaction, then moved through telecoms support, usability testing and customer analytics before specialising in QA. Today I independently own quality across web based fintech platforms, working with developers from refinement through to release, and automating repetitive manual regression testing end to end. I take personal accountability for releases going out smoothly, and I want to help build a quality function from the ground up.
+                Test Engineer with nine years of experience across banking, customer service, business analysis and SaaS testing. I started in financial services, where accuracy and compliance shaped every transaction, then moved through telecoms support, usability testing and customer analytics before specialising in QA. Today I independently own quality across web based SaaS platforms, working with developers from refinement through to release, and automating repetitive manual regression testing end to end. I take personal accountability for releases going out smoothly, and I want to help build a quality function from the ground up.
             </div>
 
             <h2 class="section-title">Experience</h2>
@@ -263,13 +276,16 @@
                 <div class="exp-header"><span>Software Test Engineer</span> <span>2024 - Present</span></div>
                 <div class="exp-sub"><span>QV Systems</span> <span>United Kingdom</span></div>
                 <ul>
+                    <li>Independently own QA across three connected SaaS platforms.</li>
                     <li>Own testing end to end, from acceptance criteria review through to release sign off, including testing new functionality.</li>
                     <li>Decide what to automate. Built a Selenium framework (Ruby, RSpec, Page Object Model) with Slack reporting, then migrated it to Playwright (TypeScript), keeping the Page Object Model.</li>
+                    <li>Run the full end to end suite in the pipeline on every release to the test environment, plus daily regression runs.</li>
                     <li>Automated repetitive manual regression, including financial calculations, and expanded the automation suites.</li>
                     <li>Run manual regression for areas that cannot be automated, plus full regression before each release.</li>
                     <li>Run smoke and exploratory testing at release and give go or no go recommendations.</li>
                     <li>Use AI tools to draft test scenarios and automation scripts, reviewing the output critically for flaky patterns, weak assertions and missed edge cases before use, and checking that it follows real business use cases.</li>
                     <li>Test REST APIs in Postman and log defects in JIRA.</li>
+                    <li>Maintain a Postman API regression suite of 160+ requests and 70+ variables.</li>
                     <li>Document test plans in Confluence and expanded the QA user guides to preserve knowledge and help new hires get up to speed.</li>
                 </ul>
             </div>
@@ -312,6 +328,19 @@
                 <div class="exp-sub"><span>Access Bank Plc</span> <span>Nigeria</span></div>
                 <ul>
                     <li>Processed high volume daily transactions accurately and in line with regulatory requirements.</li>
+                </ul>
+            </div>
+        <h2 class="section-title">Capstone Projects</h2>
+            <div class="exp-item">
+                <div class="exp-header"><span>ParaBank Test Automation Framework</span> <span>Playwright, TypeScript</span></div>
+                <ul>
+                    <li>Personal build on a demo online bank, testing the browser, REST and SOAP, with a CI pipeline. Found serious security and money bugs. <a href="https://github.com/lola-olorode/parabank-playwright">github.com/lola-olorode/parabank-playwright</a></li>
+                </ul>
+            </div>
+            <div class="exp-item">
+                <div class="exp-header"><span>SauceDemo Test Automation Framework</span> <span>Ruby, Selenium</span></div>
+                <ul>
+                    <li>Personal build using RSpec and the Page Object Model, with a CI pipeline. <a href="https://github.com/lola-olorode/saucedemo-ruby-automation">github.com/lola-olorode/saucedemo-ruby-automation</a></li>
                 </ul>
             </div>
         </main>
