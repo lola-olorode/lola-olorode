@@ -171,10 +171,10 @@
             }
             #splash-photo {
                 height: auto;
-                width: 160px;
-                aspect-ratio: 1;
-                border-radius: 50%;
-                object-position: center 25%;
+                width: 170px;
+                aspect-ratio: 4 / 5;
+                border-radius: 20px;
+                object-position: center 15%;
             }
             #splash-text-wrap {
                 padding: 36px 26px;
@@ -205,12 +205,16 @@
         }
 
         .sidebar-photo {
-            width: 88px;
-            height: 88px;
-            border-radius: 50%;
+            width: 100%;
+            aspect-ratio: 2 / 3;
+            max-height: max(150px, calc(100vh - 550px));
+            flex-shrink: 0;
+            border-radius: 18px;
             object-fit: cover;
+            object-position: center top;
             border: 3px solid #ffffff;
-            margin-bottom: 12px;
+            box-shadow: 0 8px 20px rgba(45, 43, 58, 0.25);
+            margin-bottom: 16px;
         }
 
         .sidebar-greeting {
@@ -227,7 +231,7 @@
             color: rgba(255, 255, 255, 0.75);
             text-align: center;
             letter-spacing: 0.5px;
-            margin-bottom: 26px;
+            margin-bottom: 18px;
         }
 
         .sidebar-nav {
@@ -247,7 +251,7 @@
             display: flex;
             align-items: center;
             gap: 12px;
-            padding: 11px 14px;
+            padding: 8px 14px;
             border-radius: 12px;
             text-decoration: none;
             color: rgba(255, 255, 255, 0.9);
@@ -665,7 +669,7 @@
                 margin: 10px 0 10px 10px;
                 padding: 18px 10px;
             }
-            .sidebar-photo { width: 44px; height: 44px; margin-bottom: 0; }
+            .sidebar-photo { width: 48px; height: 60px; aspect-ratio: auto; max-height: none; border-radius: 10px; border-width: 2px; object-position: center 10%; box-shadow: none; margin-bottom: 10px; }
             .sidebar-greeting, .sidebar-role { display: none; }
             .sidebar-nav a span.nav-label { display: none; }
             .sidebar-nav a {
@@ -702,7 +706,10 @@
     </div>
 
     <div class="sidebar">
-        <img src="lola-profile.jpg" alt="Funmilola Olorode" class="sidebar-photo">
+        <picture>
+            <source media="(max-width: 860px)" srcset="lola-sidebar.jpg">
+            <img src="lola-sidebar-full.jpg" alt="Funmilola Olorode" class="sidebar-photo">
+        </picture>
         <div class="sidebar-greeting">I protect the experience.</div>
         <div class="sidebar-role">SOFTWARE TEST ENGINEER</div>
 
